@@ -1,0 +1,67 @@
+<div class="container mt-5">
+  <div class="card bg-dark text-white border-secondary mx-auto shadow-lg" style="max-width: 500px;">
+    
+    <div class="card-header border-secondary text-center py-3">
+      <h4 class="text-warning m-0">Cargar Nueva Partida</h4>
+    </div>
+    
+    <div class="card-body p-4">
+      <form [formGroup]="formPartida" (submit)="onSubmit()">
+
+        <div class="mb-3">
+          <label for="campeon" class="form-label fw-bold">Campeón Jugado</label>
+          <input id="campeon" type="text" class="form-control" formControlName="campeon" placeholder="Ej: Lee Sin"
+                 [class.is-invalid]="formPartida.get('campeon')?.invalid && formPartida.get('campeon')?.touched">
+          <div class="invalid-feedback">Falta el nombre del campeón.</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="kda" class="form-label fw-bold">KDA</label>
+          <input id="kda" type="text" class="form-control" formControlName="kda" placeholder="Ej: 10/2/5"
+                 [class.is-invalid]="formPartida.get('kda')?.invalid && formPartida.get('kda')?.touched">
+          <div class="invalid-feedback">Tenés que poner tu KDA.</div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="cs" class="form-label fw-bold">Minions (CS)</label>
+            <input id="cs" type="number" class="form-control" formControlName="cs"
+                   [class.is-invalid]="formPartida.get('cs')?.invalid && formPartida.get('cs')?.touched">
+            <div class="invalid-feedback">Farm inválido.</div>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label for="resultado" class="form-label fw-bold">Resultado</label>
+            <select id="resultado" class="form-select" formControlName="resultado">
+              <option value="Victoria">Victoria</option>
+              <option value="Derrota">Derrota</option>
+              <option value="Remake">Remake</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label for="linea" class="form-label fw-bold">Línea</label>
+          <select id="linea" class="form-select" formControlName="linea">
+            <option value="Top">Top</option>
+            <option value="Jungla">Jungla</option>
+            <option value="Mid">Mid</option>
+            <option value="ADC">ADC</option>
+            <option value="Support">Support</option>
+          </select>
+        </div>
+
+        <div class="d-grid mt-2">
+          <button [disabled]="formPartida.invalid" type="submit" class="btn btn-warning fw-bold text-dark py-2">
+            Guardar Partida
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <div class="text-center mt-3 text-muted">
+    <small>Estado interno: {{ formPartida.status }}</small>
+  </div>
+</div>

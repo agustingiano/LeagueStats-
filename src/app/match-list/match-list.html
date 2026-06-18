@@ -1,0 +1,74 @@
+<div class="table-responsive">
+  @if (mensajeNotificacion) {
+  <div class="alert alert-warning text-center fw-bold shadow-sm" role="alert">
+    {{ mensajeNotificacion }}
+  </div>
+}
+  <h2>Historial de Partidas</h2>
+  
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Campeón</th>
+        <th>KDA</th>
+        <th>CS</th> 
+        <th>Resultado</th>
+        <th>Linea</th>
+        <th>Honor</th>
+      </tr>
+    </thead>
+   <tbody>
+  @for (match of matchs$ | async; track match.id) {
+    <tr [ngClass]="{'table-warning': match.mvp}">
+      <td class="fw-bold align-middle">
+  <div class="d-flex align-items-center">
+    <img src="https://ddragon.leagueoflegends.com/cdn/14.3.1/img/champion/{{match.campeon}}.png" 
+         alt="{{match.campeon}}" 
+         width="40" height="40" 
+         class="rounded-circle me-2 border border-dark">
+    {{ match.campeon }}
+  </div>
+</td>
+      <td>{{match.kda}}</td>
+      <td>{{match.cs}}</td>
+      <td class="align-middle">
+  <span class="badge fs-6" 
+        [ngClass]="{
+          'bg-primary': match.resultado === 'Victoria',
+          'bg-danger': match.resultado === 'Derrota',
+          'bg-secondary': match.resultado === 'Remake'
+        }">
+    {{ match.resultado }}
+  </span>
+</td>
+      <td>
+        <img [src]="match.linea" [alt]="match.campeon" width="50" height="50" class="rounded-circle">
+      </td>
+      <td>
+        @if (match.resultado !== 'Remake') {
+          @if (!match.recibioHonor) {
+            <div class="d-flex align-items-center">
+              <app-honor-input 
+                [(cantidad)]="match.honor" 
+                [maximo]="10">
+              </app-honor-input>
+              <button class="btn btn-warning btn-sm ms-2 fw-bold text-dark" 
+                      (click)="darHonor(match)">
+                Dar Honor
+              </button>
+            </div>
+          } 
+          @else {
+            <span class="badge bg-success text-white">
+              <i class="bi bi-star-fill"></i> ★ Honor dado!
+            </span>
+          }
+        } @else {
+          <span class="text-muted fst-italic fw-bold">No disponible</span>
+        }
+      </td>
+    </tr>
+  }
+</tbody>
+  </table>
+</div>  
