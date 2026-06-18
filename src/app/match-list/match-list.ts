@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms'; 
 import { HonorInput } from '../honor-input/honor-input'; 
-
+import { Matchs } from './match';
 import { InvocadorService } from '../invocador.service'; 
 import { Observable } from 'rxjs'; 
 
@@ -18,7 +18,7 @@ export class MatchList implements OnInit {
 
 
   mensajeNotificacion: string = '';
-  matchs$: Observable<any[]> | undefined;
+  matchs$: Observable<Matchs[]> | undefined;
 
   constructor(private invocadorService: InvocadorService) {}
 
@@ -34,7 +34,7 @@ export class MatchList implements OnInit {
     }, 3000);
   }
 
-  darHonor(match: any) {
+  darHonor(match: Matchs) {
     let cantidadParaEnviar = Number(match.honor);
     
     if (cantidadParaEnviar > 0 && !match.recibioHonor) {

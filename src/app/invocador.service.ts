@@ -1,7 +1,9 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http'; 
 import { BehaviorSubject, Observable } from 'rxjs'; 
-
+import { MatchList } from './match-list/match-list';
+import { Matchs } from './match-list/match';
+import { invocador} from './stats-invocador/invocador';
 @Injectable({
   providedIn: 'root'
 })
@@ -18,22 +20,25 @@ private _honorTotal: number = 0;
 
   constructor(private http: HttpClient) { }
 
-  getMatchs(): Observable<any[]> {
-    return this.http.get<any[]>(this.apiUrl);
+  getMatchs(): Observable<Matchs[]> {
+    return this.http.get<Matchs[]>(this.apiUrl);
   }
-  
+
+  getEstadisticas(): Observable<invocador[]> {
+    return this.http.get<invocador[]>(this.statsUrl);
+  }
+
+  agregarPartido(partida: Matchs): Observable<MatchList> {
+    return this.http.post<MatchList>(this.apiUrl, partida);
+  }
+
+  actualizarPartido(partida: Matchs): Observable<MatchList> {
+    const urlConId = `${this.apiUrl}/${partida.id}`;
+    return this.http.put<MatchList>(urlConId, partida);
+  }
+
   sumarHonor(cantidad: number) {
     this._honorTotal += cantidad;
     this._honorSubject.next(this._honorTotal); 
-  }
-  actualizarPartido(match: any): Observable<any> {
-    const urlConId = `${this.apiUrl}/${match.id}`;
-    return this.http.put(urlConId, match);
-}
-    getEstadisticas(): Observable<any[]> {
-    return this.http.get<any[]>(this.statsUrl);
-  }
-  agregarPartido(partida: any): Observable<any> {
-    return this.http.post(this.apiUrl, partida);
   }
 }

@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { InvocadorService } from '../invocador.service'; 
 import { Observable } from 'rxjs';
+import { invocador } from './invocador';
+
 
 @Component({
   selector: 'app-stats-invocador',
@@ -11,7 +13,7 @@ import { Observable } from 'rxjs';
   styleUrl: './stats-invocador.scss'
 })
 export class StatsInvocadorComponent implements OnInit { 
-  estadisticas$!: Observable<any[]>;
+  estadisticas$!: Observable<invocador[]>;
   honorTotal$: Observable<number>;
 
   constructor(private invocadorService: InvocadorService) {
